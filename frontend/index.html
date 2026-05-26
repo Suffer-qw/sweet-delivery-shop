@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sweet Delivery — сладости из-за рубежа</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo" data-goto="catalog">🌍 Sweet Delivery</a>
+      <nav id="guest-nav">
+        <a href="#" data-goto="login">Вход</a>
+        <a href="#" data-goto="register">Регистрация</a>
+        <a href="#" data-goto="catalog">Каталог</a>
+      </nav>
+      <nav id="user-nav" class="hidden">
+        <a href="#" data-goto="catalog">Каталог</a>
+        <a href="#" data-goto="cart">Корзина <span id="cart-badge" class="badge hidden">0</span></a>
+        <a href="#" data-goto="balance">Баланс</a>
+        <a href="#" id="admin-link" data-goto="admin" class="hidden">Админ</a>
+        <button type="button" id="logout-btn" class="link">Выйти</button>
+      </nav>
+    </div>
+    <div class="header-inner" style="padding-top: 0;">
+      <p id="user-bar" class="user-bar"></p>
+    </div>
+  </header>
+
+  <main>
+    <section id="catalog" data-section>
+      <div class="panel">
+        <h2>Каталог сладостей</h2>
+        <p class="desc">Импортные сладости с доставкой.</p>
+        <div id="catalog-grid" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="login" data-section class="hidden">
+      <div class="panel" style="max-width: 400px;">
+        <h2>Вход</h2>
+        <div id="login-msg" class="msg hidden"></div>
+        <p class="desc">Демо: <code>user</code> / <code>user123</code> или <code>admin</code> / <code>admin123</code></p>
+        <form id="login-form">
+          <div class="form-row">
+            <label>Логин</label>
+            <input name="username" required autocomplete="username" />
+          </div>
+          <div class="form-row">
+            <label>Пароль</label>
+            <input name="password" type="password" required autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn">Войти</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="register" data-section class="hidden">
+      <div class="panel" style="max-width: 400px;">
+        <h2>Регистрация</h2>
+        <div id="register-msg" class="msg hidden"></div>
+        <form id="register-form">
+          <div class="form-row">
+            <label>Логин (от 3 символов)</label>
+            <input name="username" required minlength="3" autocomplete="username" />
+          </div>
+          <div class="form-row">
+            <label>Пароль (от 4 символов)</label>
+            <input name="password" type="password" required minlength="4" autocomplete="new-password" />
+          </div>
+          <button type="submit" class="btn">Создать аккаунт</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="cart" data-section class="hidden">
+      <div class="panel">
+        <h2>Корзина</h2>
+        <div id="cart-msg" class="msg hidden"></div>
+        <div id="cart-content"></div>
+      </div>
+    </section>
+
+    <section id="balance" data-section class="hidden">
+      <div class="panel" style="max-width: 420px;">
+        <h2>Баланс</h2>
+        <div id="balance-msg" class="msg hidden"></div>
+        <p class="desc">Условное пополнение счёта (без реальной оплаты). При оформлении заказа сумма списывается с баланса.</p>
+        <form id="topup-form">
+          <div class="form-row">
+            <label>Сумма пополнения (₽)</label>
+            <input name="amount" type="number" min="1" step="100" value="500" required />
+          </div>
+          <button type="submit" class="btn">Пополнить</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="admin" data-section class="hidden">
+      <div class="panel">
+        <h2>Управление товарами</h2>
+        <div id="admin-msg" class="msg hidden"></div>
+        <form id="product-form">
+          <input type="hidden" name="edit_id" value="" />
+          <div class="form-row">
+            <label>Название</label>
+            <input name="name" required />
+          </div>
+          <div class="form-row">
+            <label>Описание</label>
+            <textarea name="description" rows="2"></textarea>
+          </div>
+          <div class="form-row">
+            <label>Цена (₽)</label>
+            <input name="price" type="number" min="1" step="1" required />
+          </div>
+          <div class="form-row">
+            <label>Эмодзи / иконка</label>
+            <input name="image_url" placeholder="🍫" />
+          </div>
+          <div class="form-row">
+            <label>Остаток на складе</label>
+            <input name="stock" type="number" min="0" value="10" required />
+          </div>
+          <button type="submit" class="btn">Сохранить товар</button>
+        </form>
+        <h3 style="margin-top: 1.5rem;">Список товаров</h3>
+        <table>
+          <thead><tr><th>Товар</th><th>Цена</th><th>Склад</th><th></th></tr></thead>
+          <tbody id="admin-products"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer>Sweet Delivery Shop </footer>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
